@@ -1,0 +1,9 @@
+[package]
+name = "tree-gen"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Trees for all games: shapes in levels of detail, leaves and bark, shaders. Knows no engine's types."
+
+[dependencies]
+basics-rng.workspace = true

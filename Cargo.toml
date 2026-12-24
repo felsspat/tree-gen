@@ -1,0 +1,18 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+tree-gen = { path = "crates/tree-gen" }
+# Shared with the other games (sibling repository).
+basics-rng = { path = "../rust-basics/crates/basics-rng" }
+basics-godot = { path = "../rust-basics/crates/basics-godot" }
+godot = { version = "0.5", features = ["api-4-7"] }
+
+[profile.dev.package."*"]
+opt-level = 2

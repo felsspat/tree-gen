@@ -1,0 +1,11 @@
+[package]
+name = "tree-gen-godot"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Puts the trees of tree-gen on Godot's graphics card."
+
+[dependencies]
+basics-godot.workspace = true
+godot.workspace = true
+tree-gen.workspace = true
