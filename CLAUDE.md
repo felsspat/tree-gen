@@ -11,5 +11,6 @@ it still draws with its own copy). Used by `conquer-the-stars`. Talk to the user
 - The shaders work with any origin of the picture and any scale (`metres` per unit) and any "up": everything by chance comes from
   the instance's custom data, never from its place in the world.
 - `haze`: light of the air and what it swallows per metre, for games with their own air.
+- `cover`, `covered`: a picture of the whole screen laid over the trees (clouds before them), off by default.
 - `tools/check.sh` before every commit (commit only on request), tests only through `tools/test.sh`.
 - `tools/pictures/build.sh` makes the pictures anew (needs numpy, scipy, Pillow in WSL). Sources: `CREDITS.md`, all CC0.

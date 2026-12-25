@@ -17,6 +17,10 @@ uniform vec4 reach = vec4(90.0, 300.0, 1000.0, 5000.0);
 uniform float metres = 1.0;
 // Air between the tree and the eye: its light, and how much it swallows per metre.
 uniform vec4 haze = vec4(0.0);
+// What lies between trees and eye, worked out by the game: a picture as large as the screen,
+// colour times cover and cover, and how much of it counts (0: none).
+uniform sampler2D cover : hint_default_transparent, filter_linear, repeat_disable;
+uniform float covered = 0.0;
 // How hard the wind blows (0 still .. 1 storm), set from the weather.
 uniform float wind = 0.3;
 uniform sampler2D leaves : hint_default_white, filter_linear_mipmap_anisotropic, repeat_disable;
@@ -167,5 +171,11 @@ void fragment() {
 	ALBEDO *= clear;
 	BACKLIGHT *= clear;
 	EMISSION = haze.rgb * (1.0 - clear);
+	if (covered > 0.0) {
+		vec4 before = textureLod(cover, SCREEN_UV, 0.0) * covered;
+		ALBEDO *= 1.0 - before.a;
+		BACKLIGHT *= 1.0 - before.a;
+		EMISSION = EMISSION * (1.0 - before.a) + before.rgb;
+	}
 	ROUGHNESS = 0.95;
 }

@@ -148,7 +148,7 @@ impl Trees {
         out
     }
 
-    /// Sets a value of all shaders: `metres`, `wind`, `haze`.
+    /// Sets a value of all shaders: `metres`, `wind`, `haze`, `cover`, `covered`.
     pub fn set(&mut self, name: &str, value: &Variant) {
         for look in &mut self.looks {
             look.set_shader_parameter(name, value);

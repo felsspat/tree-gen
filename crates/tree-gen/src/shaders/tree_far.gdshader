@@ -17,6 +17,10 @@ const float REACH = 1.22;
 uniform vec4 reach = vec4(90.0, 300.0, 1000.0, 5000.0);
 uniform float metres = 1.0;
 uniform vec4 haze = vec4(0.0);
+// What lies between trees and eye, worked out by the game: a picture as large as the screen,
+// colour times cover and cover, and how much of it counts (0: none).
+uniform sampler2D cover : hint_default_transparent, filter_linear, repeat_disable;
+uniform float covered = 0.0;
 
 varying vec2 quad;
 varying float seed;
@@ -108,5 +112,11 @@ void fragment() {
 	ALBEDO = col * clear;
 	BACKLIGHT = col * 0.35 * clear;
 	EMISSION = haze.rgb * (1.0 - clear);
+	if (covered > 0.0) {
+		vec4 before = textureLod(cover, SCREEN_UV, 0.0) * covered;
+		ALBEDO *= 1.0 - before.a;
+		BACKLIGHT *= 1.0 - before.a;
+		EMISSION = EMISSION * (1.0 - before.a) + before.rgb;
+	}
 	ROUGHNESS = 0.95;
 }
